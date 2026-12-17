@@ -1,0 +1,160 @@
+dialog {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:22px;
+  width:min(540px,calc(100vw - 30px));
+  color:var(--text);
+  box-shadow:0 20px 90px #29273533;
+  max-height:90vh;
+  overflow:auto
+}
+dialog::backdrop {
+  background:#29273552;
+  backdrop-filter:blur(3px)
+}
+.modal-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px
+}
+.modal-heading h2 {
+  font-size:20px;
+  margin:0;
+  letter-spacing:-.5px
+}
+fieldset {
+  border:0;
+  padding:0;
+  margin:0;
+  min-width:0
+}
+form label {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--text-2);
+  margin-bottom:12px
+}
+form input,form textarea,form select {
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:11px;
+  color:var(--ink);
+  background:var(--surface);
+  font-size:13px;
+  width:100%
+}
+textarea {
+  resize:vertical
+}
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 15px
+}
+.modal-footer {
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid var(--border-soft)
+}
+.color-options {
+  display:flex;
+  gap:12px
+}
+.color-option {
+  width:32px;
+  height:32px;
+  border:3px solid transparent;
+  border-radius:50%;
+  color:var(--surface)
+}
+.color-option[aria-pressed=true] {
+  box-shadow:0 0 0 3px var(--border-soft)
+}
+.parent-label {
+  font-size:13px;
+  color:var(--ink);
+  background:var(--muted-bg);
+  padding:12px;
+  border-radius:8px;
+  overflow-wrap:anywhere
+}
+.delete-message {
+  font-size:13px;
+  line-height:1.8;
+  overflow-wrap:anywhere
+}
+.destructive {
+  background:#bb5f66;
+  border-color:#bb5f66
+}
+.destructive:hover {
+  background:#a84b52
+}
+.delete-subject {
+  margin-right:auto;
+  color:#bb5f66
+}
+
+.schedule-clear { grid-column: 1 / -1; justify-self: start; margin: -8px 0 12px; }
+.form-grid > label { min-width: 0; }
+
+.planning-time-choice { padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--muted-bg); font-size: 13px; }
+.planning-time-choice p { margin: 0 0 10px; line-height: 1.5; }
+.planning-time-choice label { flex-direction: row; align-items: center; font-weight: 500; margin-bottom: 10px; }
+.planning-time-choice input[type=radio] { width: auto; flex-shrink: 0; accent-color: var(--ink); }
+.planning-time-choice .planning-time-hint { font-size: 12px; margin-bottom: 0; color: var(--text-2); }
+
+.manual-session-fields { margin: 0 0 14px; border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; }
+.manual-session-fields summary { cursor: pointer; font-size: 13px; color: var(--text-2); }
+.manual-session-fields[open] summary { margin-bottom: 14px; }
+.manual-session-fields .form-grid { margin-bottom: 0; }
+
+.task-dialog { width:min(600px,calc(100vw - 24px)); padding:14px; max-height:calc(100dvh - 24px); }
+.task-dialog .modal-heading { margin-bottom:10px; }
+.task-dialog .modal-heading h2 { font-size:18px; }
+.task-form > fieldset { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+.task-form > fieldset > label:nth-of-type(3), .task-form > fieldset > .form-grid, .task-form > fieldset > details, .task-form > fieldset > .planning-time-choice, .task-form > fieldset > .parent-label { grid-column:1 / -1; }
+.task-form label { font-size:12px; gap:4px; margin-bottom:7px; }
+.task-form input, .task-form select, .task-form textarea { padding:6px 8px; font-size:12px; }
+.task-form .form-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 10px; }
+.task-form .manual-session-fields .form-grid { grid-template-columns:1fr 1fr; }
+.task-form .manual-session-fields { margin:12px 0 8px; padding:8px 10px; }
+.task-form .planning-time-choice { padding:9px 10px; font-size:12px; }
+.task-form .planning-time-choice p { margin-bottom:6px; line-height:1.35; }
+.task-form .planning-time-choice label { margin-bottom:6px; }
+.task-form .modal-footer { margin-top:10px; padding-top:10px; }
+.task-form .modal-footer button { padding:8px 12px; }
+@media(max-width:600px) { .task-form .form-grid { grid-template-columns:1fr 1fr; } }
+@media(max-width:420px) { .task-form > fieldset, .task-form .form-grid, .task-form .manual-session-fields .form-grid { grid-template-columns:1fr; } }
+
+.task-form > fieldset { display:block; }
+.task-form .form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:420px) { .task-form .form-grid { grid-template-columns:1fr; } }
+
+.time-log-dialog { width:min(560px,calc(100vw - 24px)); padding:20px; }
+.time-log-dialog .modal-heading { margin-bottom:8px; }
+.time-log-dialog .modal-heading h2 { font-size:19px; }
+.time-task-name { margin:0 0 16px; color:var(--text-2); font-size:13px; overflow-wrap:anywhere; }
+.time-summary { display:flex; align-items:center; gap:12px; padding:12px 14px; background:var(--border-soft); border-radius:10px; margin-bottom:16px; color:var(--ink); }
+.time-summary > div { display:grid; gap:3px; }
+.time-summary small { font-size:11px; color:var(--text-2); }
+.time-summary strong { font-size:20px; }
+.time-summary > span { margin-left:auto; font-size:12px; color:var(--text-2); }
+.time-add-row { display:grid; grid-template-columns:minmax(90px,1fr) minmax(140px,1.2fr) auto; gap:10px; align-items:end; }
+.time-add-row label { margin:0; gap:5px; font-size:12px; min-width:0; }
+.time-add-row input { padding:9px; font-size:12px; height:38px; }
+.time-add-row > button { height:38px; padding:8px 12px; font-size:12px; }
+.time-history-heading { font-size:13px; margin:20px 0 10px; }
+.time-log-dialog .time-entries { margin:0; display:grid; gap:8px; }
+.time-log-dialog .time-entries li { padding:10px 12px; border:0; border-radius:8px; background:var(--muted-bg); }
+.time-log-dialog .time-entries li > span { display:grid; gap:3px; }
+.time-log-dialog .time-entries li small { font-size:10px; color:var(--text-3); }
+@media(max-width:420px) { .time-add-row { grid-template-columns:1fr 1fr; } .time-add-row > button { grid-column:1 / -1; } }
